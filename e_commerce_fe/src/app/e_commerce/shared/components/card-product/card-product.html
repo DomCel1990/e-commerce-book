@@ -1,0 +1,60 @@
+<article class="product-card">
+  <div class="card-media">
+    <div class="card-placeholder">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="44"
+        height="44"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <rect x="3" y="3" width="18" height="18" rx="3" ry="3"></rect>
+        <circle cx="8.5" cy="8.5" r="1.5"></circle>
+        <polyline points="21 15 16 10 5 21"></polyline>
+      </svg>
+      <span>Nessuna immagine</span>
+    </div>
+
+    <span class="badge-category">{{ product().category }}</span>
+
+    <span class="badge-stock in-stock">
+      <span class="status-dot"></span>
+      {{ product().stockQuantity }} disponibili
+    </span>
+  </div>
+
+  <div class="card-body">
+    <h3 class="card-title">{{ product().name }}</h3>
+
+    <p class="card-description">{{ product().description }}</p>
+
+    <div class="card-footer">
+      <div class="price-box">
+        <span class="price-label">Price</span>
+        <span class="card-price">{{ product().price }}</span>
+      </div>
+
+      <button class="card-btn" type="button">
+        Dettagli
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </button>
+    </div>
+  </div>
+</article>

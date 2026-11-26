@@ -1,0 +1,37 @@
+<div class="container">
+  <form (submit)="onSearch($event)" class="search-form">
+    <input
+      type="text"
+      [formField]="searchForm.description"
+      placeholder="Es. Voglio un libro fantasy che parla di animali..."
+    />
+
+    <button class="card-btn" type="submit" [disabled]="searchForm().invalid()">Cerca con AI</button>
+
+    @if (activeQuery()) {
+      <button type="button" (click)="resetSearch()">Mostra tutti</button>
+    }
+  </form>
+
+  @if (searchForm.description().touched() && searchForm.description().invalid()) {
+    @for (error of searchForm.description().errors(); track error.kind) {
+      <div style="background-color: rgba(255, 0, 0, 0.538); height: 50px; display: flex; justify-content: center; border-radius: 1rem; margin: 0 25px 30px; color: var(--text-muted);">
+        <p class="error">{{ error.message }}</p>
+
+      </div>
+    }
+  }
+
+  @if (productResource.isLoading()) {
+    <p>Caricamento prodotto...</p>
+  } @else if (productResource.error()) {
+    <p>Prodotto non trovato o errore di connessione.</p>
+  } @else if (productResource.hasValue()) {
+    <div class="cards-container">
+      @for (product of productsResource.value(); track $index) {
+        <app-card-product [product]="product" />
+      }
+      
+    </div>
+  }
+</div>
